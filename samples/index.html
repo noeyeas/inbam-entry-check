@@ -1,0 +1,10 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>샘플 QR · 인융인의 밤 입장 체크 데모</title>
+<style>body{margin:0;font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;background:#0b1026;color:#fff;text-align:center}main{max-width:900px;margin:auto;padding:24px}h1{font-size:20px}p{color:#aab;font-size:14px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}.c{background:#fff;color:#111;border-radius:16px;padding:14px}.c img{width:100%;max-width:240px}.c b{display:block;margin-top:6px}.c span{font-size:13px;color:#555}</style>
+<main><h1>샘플 QR (가짜 학번)</h1><p>도서관 모바일 이용증과 같은 형식의 가짜 QR이에요. 발급 시각이 1분마다 새로 찍혀요.<br>다른 기기에서 <a style="color:#f5c96a" href="../demo.html">데모 화면</a>을 열고 카메라로 비춰 보세요.</p>
+<div class="g"><div class="c"><img id="q1" alt="인융대생 QR"><b>인융대생</b><span>입장 완료 → 다시 찍으면 이미 입장</span></div>
+<div class="c"><img id="q2" alt="다른 단과대 QR"><b>다른 단과대</b><span>인융대 학생이 아니에요</span></div>
+<div class="c"><img id="q3" alt="만료 QR"><b>20분 전 발급</b><span>QR이 만료됐어요</span></div></div></main>
+<script>const kst=ms=>new Date(ms+9*3600e3).toISOString().replace(/\D/g,'').slice(0,14);
+const img=(id,data)=>{document.getElementById(id).src='https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=12&data='+encodeURIComponent(data)};
+function draw(){const n=Date.now();img('q1','_KW 02099403901'+kst(n)+'12345');img('q2','_KW 02099115902'+kst(n)+'23456');img('q3','_KW 02099403903'+kst(n-20*60e3)+'34567');}
+draw();setInterval(draw,60000);</script></html>
